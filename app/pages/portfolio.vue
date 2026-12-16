@@ -1,5 +1,14 @@
 <script setup lang="ts">
-const projects = [
+interface Project {
+  title: string
+  description: string
+  icon: string
+  technologies: string[]
+  github?: string
+  link?: string
+}
+
+const projects: Project[] = [
   {
     title: 'rust-api-boilerplate',
     description:
@@ -38,27 +47,66 @@ const skills = [
   {
     name: 'Backend',
     icon: 'i-heroicons-server',
-    items: ['Python', 'FastAPI', 'Flask', 'Django', 'Go', 'Rust', 'Node.js', 'Axum', 'SeaORM'],
+    items: [
+      'Python',
+      'FastAPI',
+      'Flask',
+      'Django',
+      'Go',
+      'Rust',
+      'Node.js',
+      'Axum',
+      'SeaORM',
+    ],
   },
   {
     name: 'Frontend',
     icon: 'i-heroicons-computer-desktop',
-    items: ['Vue.js 3', 'Nuxt', 'TypeScript', 'React', 'SCSS', 'Cypress', 'Tailwind CSS'],
+    items: [
+      'Vue.js 3',
+      'Nuxt',
+      'TypeScript',
+      'React',
+      'SCSS',
+      'Cypress',
+      'Tailwind CSS',
+    ],
   },
   {
     name: 'Infrastructure & DevOps',
     icon: 'i-heroicons-cube',
-    items: ['Kubernetes', 'Docker', 'Helm', 'Kafka', 'Nix', 'Gitlab CI', 'Grafana'],
+    items: [
+      'Kubernetes',
+      'Docker',
+      'Helm',
+      'Kafka',
+      'Nix',
+      'Gitlab CI',
+      'Grafana',
+    ],
   },
   {
     name: 'Bases de données',
     icon: 'i-heroicons-circle-stack',
-    items: ['MongoDB', 'ScyllaDB', 'PostgreSQL', 'MsSQL', 'Redis'],
+    items: [
+      'MongoDB',
+      'ScyllaDB',
+      'PostgreSQL',
+      'MsSQL',
+      'Redis',
+    ],
   },
   {
     name: 'Outils & Méthodologies',
     icon: 'i-heroicons-wrench-screwdriver',
-    items: ['Git', 'GitHub', 'Neovim', 'Linux', 'Agile', 'Tests unitaires'],
+    items: [
+      'Git',
+      'GitHub',
+      'Neovim',
+      'Linux',
+      'Agile',
+      'Tests unitaires',
+    ],
   },
 ]
 </script>

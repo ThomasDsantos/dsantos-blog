@@ -1,8 +1,12 @@
 <script setup lang="ts">
 const search = ref('')
 
-const { data: articles } = await useAsyncData('blog-articles', () =>
-  queryContent('/blog').sort({ date: -1 }).find())
+const blogCollection = useBlogCollection()
+
+const { data: articles } = await useAsyncData(
+  () => `blog-articles-${blogCollection.value}`,
+  () => queryCollection(blogCollection.value).order('date', 'DESC').all(),
+)
 
 const filteredArticles = computed(() => {
   if (!articles.value)
@@ -53,9 +57,9 @@ function formatDate(date: string) {
         <div v-if="filteredArticles && filteredArticles.length > 0" class="space-y-6">
           <UCard
             v-for="article in filteredArticles"
-            :key="article._path"
+            :key="article.path"
             class="hover:shadow-lg transition-shadow cursor-pointer"
-            @click="navigateTo(article._path)"
+            @click="navigateTo(article.path)"
           >
             <template #header>
               <div class="flex items-start justify-between gap-4">

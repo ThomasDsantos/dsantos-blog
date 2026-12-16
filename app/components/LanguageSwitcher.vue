@@ -16,7 +16,7 @@ const languageItems = computed(() => [
   },
 ])
 
-const currentLocale = computed(() => languageItems.value.find(item => item.value === locale.value) || languageItems.value[0])
+const currentLocale = computed(() => languageItems.value.find(item => item.value === locale.value) ?? languageItems.value[0]!)
 </script>
 
 <template>

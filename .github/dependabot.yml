@@ -13,32 +13,28 @@ updates:
         update-types: [minor, patch]
       # Major Nuxt ecosystem bumps land together
       nuxt:
-        patterns: ['nuxt', '@nuxt/*', '@nuxtjs/*']
+        patterns: [nuxt, '@nuxt/*', '@nuxtjs/*']
         update-types: [major]
       # Lint/format tooling majors land together
       lint:
         patterns:
-          [
-            'eslint',
-            'eslint-*',
-            '@antfu/eslint-config',
-            '@typescript-eslint/*',
-            'prettier',
-            'vue-eslint-parser'
-          ]
+          - eslint
+          - 'eslint-*'
+          - '@antfu/eslint-config'
+          - '@typescript-eslint/*'
+          - prettier
+          - vue-eslint-parser
+          - vue-tsc
+          - typescript
         update-types: [major]
     ignore:
-      # Nuxt 4 still ships vue-router 4; v5 would install a second router
-      - dependency-name: vue-router
-        update-types: [version-update:semver-major]
+      # typescript-eslint only supports TS < 6.1 for now; drop this once it supports TS 7
+      - dependency-name: typescript
+        versions: ['>= 6.1']
 
-  # Base images in the Dockerfile
+  # Base images in the Dockerfile (edge: majors included)
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
       day: monday
-    ignore:
-      # Stay on Node LTS lines; bump majors manually
-      - dependency-name: node
-        update-types: [version-update:semver-major]

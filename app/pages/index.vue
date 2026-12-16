@@ -20,8 +20,12 @@ const technologies = [
   'Grafana',
 ]
 
-const { data: latestArticles } = await useAsyncData('latest-articles', () =>
-  queryContent('/blog').sort({ date: -1 }).limit(4).find())
+const blogCollection = useBlogCollection()
+
+const { data: latestArticles } = await useAsyncData(
+  () => `latest-articles-${blogCollection.value}`,
+  () => queryCollection(blogCollection.value).order('date', 'DESC').limit(4).all(),
+)
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('fr-FR', {
@@ -115,7 +119,7 @@ function formatDate(date: string) {
         <div class="grid md:grid-cols-2 gap-6">
           <UCard
             v-for="article in latestArticles"
-            :key="article._path"
+            :key="article.path"
             class="hover:shadow-lg transition-shadow"
           >
             <template #header>
@@ -130,7 +134,7 @@ function formatDate(date: string) {
               <div class="flex items-center justify-between">
                 <span class="text-sm text-gray-500">{{ formatDate(article.date) }}</span>
                 <UButton
-                  :to="article._path"
+                  :to="article.path"
                   variant="ghost"
                   trailing-icon="i-heroicons-arrow-right"
                 >
