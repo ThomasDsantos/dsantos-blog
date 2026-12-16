@@ -1,8 +1,18 @@
 <script setup lang="ts">
 const route = useRoute()
+const blogCollection = useBlogCollection()
 
-const { data: article } = await useAsyncData(`blog-${route.path}`, () =>
-  queryContent(route.path).findOne())
+// Slugs differ between languages: fall back to the other locale so a direct link never 404s.
+const { data: article } = await useAsyncData(
+  () => `blog-${blogCollection.value}-${route.path}`,
+  async () => {
+    const other = blogCollection.value === 'blog_fr'
+      ? 'blog_en'
+      : 'blog_fr'
+    return await queryCollection(blogCollection.value).path(route.path).first()
+      ?? await queryCollection(other).path(route.path).first()
+  },
+)
 
 if (!article.value) {
   throw createError({
@@ -11,7 +21,7 @@ if (!article.value) {
   })
 }
 
-function formatDate(date: string) {
+function formatDate(date?: string) {
   if (!date)
     return ''
   return new Date(date).toLocaleDateString('fr-FR', {
@@ -51,7 +61,7 @@ useHead({
         </header>
 
         <!-- Article Content -->
-        <div class="prose prose-slate dark:prose-invert max-w-none">
+        <div v-if="article" class="prose prose-slate dark:prose-invert max-w-none">
           <ContentRenderer :value="article" />
         </div>
 

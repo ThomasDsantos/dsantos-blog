@@ -18,17 +18,17 @@ function toggleDark() {
 
         <ul class="flex items-center gap-6">
           <li>
-            <UButton to="/" variant="ghost" color="gray">
+            <UButton to="/" variant="ghost" color="neutral">
               {{ $t('nav.home') }}
             </UButton>
           </li>
           <li>
-            <UButton to="/blog" variant="ghost" color="gray">
+            <UButton to="/blog" variant="ghost" color="neutral">
               {{ $t('nav.blog') }}
             </UButton>
           </li>
           <li>
-            <UButton to="/portfolio" variant="ghost" color="gray">
+            <UButton to="/portfolio" variant="ghost" color="neutral">
               {{ $t('nav.portfolio') }}
             </UButton>
           </li>
@@ -37,7 +37,7 @@ function toggleDark() {
               <UButton
                 :icon="colorMode.value === 'dark' ? 'i-heroicons-sun' : 'i-heroicons-moon'"
                 variant="ghost"
-                color="gray"
+                color="neutral"
                 aria-label="Toggle dark mode"
                 @click="toggleDark"
               />

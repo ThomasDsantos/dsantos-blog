@@ -1,5 +1,14 @@
 <script setup lang="ts">
-const projects = [
+interface Project {
+  title: string
+  description: string
+  icon: string
+  technologies: string[]
+  github?: string
+  link?: string
+}
+
+const projects: Project[] = [
   {
     title: 'rust-api-boilerplate',
     description:

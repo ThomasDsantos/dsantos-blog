@@ -10,14 +10,14 @@
           <UButton
             icon="i-heroicons-envelope"
             variant="ghost"
-            color="gray"
+            color="neutral"
             aria-label="Email"
             to="mailto:thomas@dsantos.fr"
           />
           <UButton
             icon="i-simple-icons-github"
             variant="ghost"
-            color="gray"
+            color="neutral"
             aria-label="GitHub"
             to="https://github.com/ThomasDsantos"
             target="_blank"
@@ -25,7 +25,7 @@
           <UButton
             icon="i-simple-icons-linkedin"
             variant="ghost"
-            color="gray"
+            color="neutral"
             aria-label="LinkedIn"
             to="https://www.linkedin.com/in/thomas-dsantos/"
             target="_blank"
