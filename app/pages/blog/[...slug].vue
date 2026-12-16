@@ -23,7 +23,9 @@ function formatDate(date: string) {
 
 useHead({
   title: article.value?.title,
-  meta: [{ name: 'description', content: article.value?.description }],
+  meta: [
+    { name: 'description', content: article.value?.description },
+  ],
 })
 </script>
 

@@ -14,8 +14,8 @@ Deployed on VPS via Docker Stack and Traefik for SSL/reverse proxy management.
 - **Content**: @nuxt/content (markdown content management)
 - **Styling**: TailwindCSS
 - **Internationalization**: @nuxtjs/i18n (French & English)
-- **Runtime**: Node.js 20
-- **Package Manager**: pnpm 9.0.0
+- **Runtime**: Node.js 26
+- **Package Manager**: pnpm 12.29.0
 
 ### Project Structure
 
