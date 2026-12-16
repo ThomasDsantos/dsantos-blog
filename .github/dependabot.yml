@@ -17,7 +17,15 @@ updates:
         update-types: [major]
       # Lint/format tooling majors land together
       lint:
-        patterns: ['eslint', 'eslint-*', '@antfu/eslint-config', '@typescript-eslint/*', 'prettier', 'vue-eslint-parser']
+        patterns:
+          [
+            'eslint',
+            'eslint-*',
+            '@antfu/eslint-config',
+            '@typescript-eslint/*',
+            'prettier',
+            'vue-eslint-parser'
+          ]
         update-types: [major]
     ignore:
       # Nuxt 4 still ships vue-router 4; v5 would install a second router
