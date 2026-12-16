@@ -152,7 +152,7 @@ const skills = [
           <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
             Vous avez un projet en tête ? N'hésitez pas à me contacter.
           </p>
-          <UButton to="mailto:contact@dsantos.fr" size="lg" icon="i-heroicons-envelope">
+          <UButton to="mailto:thomas@dsantos.fr" size="lg" icon="i-heroicons-envelope">
             Me contacter
           </UButton>
         </div>

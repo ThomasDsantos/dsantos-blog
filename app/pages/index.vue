@@ -72,7 +72,7 @@ function formatDate(date: string) {
               et des millions d'entrées en base de données.
             </p>
             <p class="text-gray-600 dark:text-gray-400 mb-4">
-              Mon stack technique : <strong>Vue.js 3</strong>, <strong>Python</strong> (FastAPI, Flask, Django),
+              Ma stack technique : <strong>Vue.js 3</strong>, <strong>Python</strong> (FastAPI, Flask, Django),
               <strong>Go</strong>, <strong>Rust</strong> pour les APIs performantes,
               avec <strong>Kubernetes</strong>, <strong>Docker</strong>, <strong>Kafka</strong> pour l'infrastructure.
               Bases de données : MongoDB, ScyllaDB, PostgreSQL, MsSQL.

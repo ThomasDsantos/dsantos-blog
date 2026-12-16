@@ -12,7 +12,7 @@
             variant="ghost"
             color="gray"
             aria-label="Email"
-            to="mailto:contact@dsantos.fr"
+            to="mailto:thomas@dsantos.fr"
           />
           <UButton
             icon="i-simple-icons-github"
