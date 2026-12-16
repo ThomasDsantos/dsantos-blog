@@ -1,0 +1,44 @@
+version: 2
+updates:
+  # npm/pnpm dependencies (Dependabot reads pnpm-lock.yaml)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      # One PR for every minor/patch update
+      minor-and-patch:
+        update-types: [minor, patch]
+      # Major Nuxt ecosystem bumps land together
+      nuxt:
+        patterns: ['nuxt', '@nuxt/*', '@nuxtjs/*']
+        update-types: [major]
+      # Lint/format tooling majors land together
+      lint:
+        patterns:
+          [
+            'eslint',
+            'eslint-*',
+            '@antfu/eslint-config',
+            '@typescript-eslint/*',
+            'prettier',
+            'vue-eslint-parser'
+          ]
+        update-types: [major]
+    ignore:
+      # Nuxt 4 still ships vue-router 4; v5 would install a second router
+      - dependency-name: vue-router
+        update-types: [version-update:semver-major]
+
+  # Base images in the Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      # Stay on Node LTS lines; bump majors manually
+      - dependency-name: node
+        update-types: [version-update:semver-major]

@@ -1,8 +1,8 @@
 {
   "name": "dsantos-blog",
+  "type": "module",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "packageManager": "pnpm@9.0.0",
   "scripts": {
     "build": "nuxt build",
@@ -17,28 +17,29 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@nuxt/content": "^3.8.2",
-    "@nuxt/ui": "^4.2.0",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/ui": "^4.13.2",
     "@nuxtjs/i18n": "10.2.1",
-    "better-sqlite3": "^12.4.1",
-    "nuxt": "^4.2.1",
-    "vue": "^3.5.24",
-    "vue-router": "^4.6.3"
+    "better-sqlite3": "^13.2.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@iconify-json/flag": "^1.2.10",
+    "@antfu/eslint-config": "^6.7.3",
+    "@iconify-json/flag": "^1.2.18",
     "@iconify-json/heroicons": "^1.2.3",
-    "@iconify-json/simple-icons": "^1.2.59",
-    "@nuxt/eslint": "^1.10.0",
-    "@typescript-eslint/eslint-plugin": "^8.47.0",
-    "@typescript-eslint/parser": "^8.47.0",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-vue": "^10.5.1",
-    "prettier": "^3.6.2",
-    "tailwindcss": "^4.1.17",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@nuxt/eslint": "^1.17.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-vue": "^10.13.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vue-eslint-parser": "^10.2.0"
+    "vue-eslint-parser": "^10.5.1"
   }
 }
